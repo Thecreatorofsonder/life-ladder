@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111522">
+  <link rel="icon" href="data:,">
+  <title>Life Ladder — From Baby to Billionaire</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f6fb;
+      --muted: #aaa9bb;
+      --panel: #1c2030;
+      --panel-light: #252a3d;
+      --line: #393e54;
+      --gold: #ffd166;
+      --mint: #73e6bc;
+      --pink: #f48fb1;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 82% -10%, #514376 0, transparent 34%),
+        radial-gradient(ellipse at 8% 20%, #254e56 0, transparent 30%),
+        #111522;
+    }
+    button { font: inherit; }
+    .shell { width: min(100% - 32px, 1120px); margin: 0 auto; padding: 24px 0 42px; }
+    .topbar, .brand, .header-stats, .header-stat, .life-heading, .avatar-row, .life-stats, .progress-labels, .choice-top, .log-entry {
+      display: flex;
+      align-items: center;
+    }
+    .topbar { justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+    .brand { gap: 12px; }
+    .brand-mark {
+      display: grid; width: 44px; height: 44px; place-items: center;
+      border: 1px solid #ffffff3a; border-radius: 15px; color: #281e41;
+      background: linear-gradient(145deg, #ffe9a8, #f8bc58);
+      font-size: 23px; box-shadow: 0 8px 26px #ffd16638;
+    }
+    .brand-name { margin: 0; font-size: 16px; font-weight: 950; letter-spacing: .13em; }
+    .brand-tag { margin: 3px 0 0; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .header-stats { gap: 8px; }
+    .header-stat { min-width: 105px; justify-content: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: #1b2030; }
+    .header-icon { font-size: 16px; }
+    .header-label { display: block; color: var(--muted); font-size: 8px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .header-value { display: block; margin-top: 2px; font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .intro { margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 10px; font-weight: 950; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(31px, 5vw, 47px); line-height: 1; letter-spacing: -.05em; }
+    .intro-copy { max-width: 650px; margin: 11px 0 0; color: #b7b6c7; font-size: 13px; line-height: 1.6; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 18px; }
+    .main-panel, .side-panel {
+      border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(150deg, #202538, #191d2b);
+      box-shadow: 0 20px 50px #0000002b;
+    }
+    .main-panel { padding: clamp(14px, 2.6vw, 22px); }
+    .life-heading { justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .life-heading h2, .side-panel h2 { margin: 0; font-size: 13px; font-weight: 950; letter-spacing: .05em; }
+    .stage-counter { color: #d3c4ff; font-size: 10px; font-weight: 900; letter-spacing: .08em; }
+    .hero-card {
+      position: relative; display: grid; min-height: 190px; grid-template-columns: 1fr auto;
+      align-items: center; overflow: hidden; padding: 18px 22px;
+      border: 1px solid #ffffff22; border-radius: 17px;
+      background:
+        radial-gradient(ellipse at 75% 26%, #ffffff43, transparent 23%),
+        linear-gradient(125deg, #365f6b, #5b627f 52%, #8d5c87);
+      box-shadow: inset 0 1px #ffffff20;
+      transition: background .35s;
+    }
+    .hero-card::before, .hero-card::after { position: absolute; content: ""; pointer-events: none; }
+    .hero-card::before {
+      right: -25px; bottom: -59px; width: 270px; height: 135px; border-radius: 50%;
+      background: linear-gradient(165deg, #131c2c, #292b40); box-shadow: 0 -12px 40px #1a20344a;
+    }
+    .hero-card::after {
+      right: 52px; bottom: 40px; width: 122px; height: 2px;
+      transform: rotate(-13deg); background: #ffffff2c;
+    }
+    .hero-copy { position: relative; z-index: 1; align-self: start; }
+    .hero-kicker { margin: 0 0 7px; color: #fff0c1; font-size: 9px; font-weight: 950; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-title { margin: 0; font-size: clamp(21px, 3.2vw, 29px); font-weight: 950; letter-spacing: -.04em; }
+    .hero-subtitle { max-width: 265px; margin: 7px 0 0; color: #f1e8f4; font-size: 11px; line-height: 1.45; }
+    .avatar-wrap { position: relative; z-index: 1; display: grid; width: 132px; height: 150px; place-items: center; align-self: end; }
+    .avatar-glow { position: absolute; bottom: 4px; width: 112px; height: 24px; border-radius: 50%; background: #1118278c; filter: blur(7px); }
+    .avatar { position: relative; margin-bottom: 5px; font-size: 95px; line-height: 1; filter: drop-shadow(0 10px 8px #1118278c); transition: transform .25s; }
+    .avatar.pop { transform: translateY(-11px) rotate(4deg); }
+    .avatar-accessory { position: absolute; right: 5px; bottom: 25px; font-size: 31px; filter: drop-shadow(0 4px 4px #0008); }
+    .life-stats { gap: 8px; margin-top: 12px; }
+    .life-stat { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #ffffff16; border-radius: 12px; background: #171b28; }
+    .life-stat-label { display: block; color: var(--muted); font-size: 8px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .life-stat-value { display: block; margin-top: 4px; overflow: hidden; font-size: 14px; font-weight: 950; text-overflow: ellipsis; white-space: nowrap; }
+    .progress-card { margin-top: 13px; padding: 13px 14px; border: 1px solid #47415e; border-radius: 13px; background: #242338; }
+    .progress-labels { justify-content: space-between; gap: 10px; color: #c6c1d9; font-size: 9px; font-weight: 800; }
+    .progress-labels span:last-child { color: var(--gold); text-align: right; }
+    .progress-track { height: 8px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: #111522; box-shadow: inset 0 1px 3px #0008; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #64dfb2, #ffd166 78%, #fff0a6); box-shadow: 0 0 13px #ffd16688; transition: width .32s ease; }
+    .progress-caption { display: flex; justify-content: space-between; margin-top: 7px; color: #9392a7; font-size: 9px; }
+    .choices-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 19px 0 9px; }
+    .choices-heading h2 { margin: 0; font-size: 12px; font-weight: 950; }
+    .choices-heading span { color: var(--muted); font-size: 9px; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .choice {
+      position: relative; min-width: 0; min-height: 135px; padding: 12px;
+      border: 1px solid #3c4259; border-radius: 13px; color: var(--ink);
+      background: linear-gradient(155deg, #282d42, #202436); text-align: left;
+      cursor: pointer; transition: border-color .15s, transform .15s, background .15s;
+    }
+    .choice:hover { transform: translateY(-3px); border-color: #b2a1e5; background: linear-gradient(155deg, #34344d, #24283c); }
+    .choice:focus-visible, .reset-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .choice-top { justify-content: space-between; gap: 8px; }
+    .choice-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #ffffff12; font-size: 19px; }
+    .choice-risk { color: #b4a1ed; font-size: 8px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .choice-title { display: block; margin-top: 9px; font-size: 11px; font-weight: 950; }
+    .choice-copy { display: block; min-height: 27px; margin-top: 4px; color: #aaaabc; font-size: 9px; line-height: 1.45; }
+    .choice-reward { display: block; margin-top: 8px; color: var(--mint); font-size: 9px; font-weight: 900; }
+    .log { margin-top: 15px; padding: 13px 14px; border: 1px solid #353a50; border-radius: 13px; background: #171b28; }
+    .log h2 { margin: 0 0 8px; font-size: 10px; font-weight: 950; letter-spacing: .1em; text-transform: uppercase; }
+    .log-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .log-entry { justify-content: space-between; gap: 12px; color: #a9a9ba; font-size: 9px; }
+    .log-entry strong { color: #ebe8f1; font-weight: 750; }
+    .log-entry .gain { color: var(--mint); font-weight: 900; white-space: nowrap; }
+    .side-panel { padding: 17px; }
+    .side-panel + .side-panel { margin-top: 13px; }
+    .journey-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .journey-head span { color: var(--muted); font-size: 9px; }
+    .journey-list { display: grid; gap: 5px; max-height: 455px; overflow: auto; margin: 12px 0 0; padding: 0 4px 0 0; list-style: none; scrollbar-color: #686282 #1a1e2b; scrollbar-width: thin; }
+    .journey-item {
+      display: flex; min-height: 30px; align-items: center; gap: 8px; padding: 4px 7px;
+      border: 1px solid transparent; border-radius: 8px; color: #77788d;
+      background: #ffffff04; font-size: 9px; transition: background .18s, color .18s;
+    }
+    .journey-item.current { border-color: #b99df358; color: #fff2bf; background: #a184df18; box-shadow: inset 3px 0 #d9b8ff; }
+    .journey-item.reached { color: #98e3c2; background: #73e6bc0d; }
+    .journey-icon { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; background: #ffffff0b; font-size: 14px; }
+    .journey-status { margin-left: auto; color: #66677b; font-size: 8px; font-weight: 900; }
+    .journey-item.current .journey-status { color: var(--gold); }
+    .journey-item.reached .journey-status { color: var(--mint); }
+    .tips { margin: 11px 0 0; padding-left: 16px; color: var(--muted); font-size: 9px; line-height: 1.8; }
+    .tips strong { color: #e8e4f0; }
+    .reset-button { margin-top: 12px; min-height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; color: #b4b2c2; background: var(--panel-light); font-size: 9px; font-weight: 900; cursor: pointer; }
+    .toast {
+      position: fixed; z-index: 5; left: 50%; bottom: 22px; max-width: calc(100vw - 28px);
+      padding: 12px 18px; transform: translate(-50%, 18px); opacity: 0;
+      border: 1px solid #82e1be77; border-radius: 12px; color: #f7fff9;
+      background: #183c36ed; box-shadow: 0 10px 30px #0008;
+      font-size: 11px; font-weight: 900; text-align: center;
+      pointer-events: none; transition: opacity .2s, transform .2s;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 820px) {
+      .shell { width: min(100% - 24px, 620px); padding-top: 17px; }
+      .topbar { align-items: flex-start; margin-bottom: 22px; }
+      .layout { grid-template-columns: 1fr; }
+      .side-column { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .side-panel + .side-panel { margin-top: 0; }
+      .side-panel:last-child { grid-column: 1 / -1; }
+      .journey-list { max-height: 410px; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: min(100% - 18px, 430px); }
+      .brand-mark { width: 37px; height: 37px; font-size: 20px; }
+      .brand-name { font-size: 13px; }
+      .brand-tag { font-size: 7px; }
+      .header-stats { gap: 4px; }
+      .header-stat { min-width: 56px; padding: 7px 5px; }
+      .header-icon { display: none; }
+      .header-value { font-size: 12px; }
+      .header-label { font-size: 7px; }
+      .hero-card { min-height: 169px; padding: 14px; }
+      .avatar-wrap { width: 105px; height: 132px; }
+      .avatar { font-size: 78px; }
+      .hero-subtitle { max-width: 190px; font-size: 10px; }
+      .life-stats { gap: 5px; }
+      .life-stat { padding: 9px 7px; }
+      .life-stat-value { font-size: 12px; }
+      .choices { gap: 6px; }
+      .choice { min-height: 139px; padding: 9px 8px; }
+      .choice-title { font-size: 10px; }
+      .choice-copy { font-size: 8px; }
+      .side-column { grid-template-columns: 1fr; }
+      .side-panel:last-child { grid-column: auto; }
+      .journey-list { max-height: 330px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div><p class="brand-name">LIFE LADDER</p><p class="brand-tag">Small beginnings. Big dreams.</p></div>
+      </div>
+      <div class="header-stats" aria-label="Life progress">
+        <div class="header-stat"><span class="header-icon" aria-hidden="true">🎂</span><span><span class="header-label">Age</span><span class="header-value" id="header-age">0</span></span></div>
+        <div class="header-stat"><span class="header-icon" aria-hidden="true">🌟</span><span><span class="header-label">Milestone</span><span class="header-value" id="header-level">1 / 28</span></span></div>
+        <div class="header-stat"><span class="header-icon" aria-hidden="true">💵</span><span><span class="header-label">Net worth</span><span class="header-value" id="header-worth">$0</span></span></div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Grow up • Make choices • Make it big</p>
+      <h1>From a poor baby to a <span style="color:var(--gold)">billionaire.</span></h1>
+      <p class="intro-copy">Start with nothing, make the choices that shape your life, and climb through 28 milestones on the way to a billion. Learn, work, take chances, and build your future one chapter at a time.</p>
+    </section>
+
+    <div class="layout">
+      <section class="main-panel" aria-labelledby="life-title">
+        <div class="life-heading">
+          <h2 id="life-title">YOUR LIFE RIGHT NOW</h2>
+          <span class="stage-counter" id="stage-counter">MILESTONE 1 OF 28</span>
+        </div>
+        <div class="hero-card" id="hero-card">
+          <div class="hero-copy">
+            <p class="hero-kicker" id="hero-kicker">AGE 0 · DAY ONE</p>
+            <h2 class="hero-title" id="hero-title">Poor Baby</h2>
+            <p class="hero-subtitle" id="hero-subtitle">A tiny start, a whole life ahead. Your story begins with an empty pocket and endless possibility.</p>
+          </div>
+          <div class="avatar-wrap" aria-hidden="true">
+            <div class="avatar-glow"></div>
+            <span class="avatar" id="avatar">👶</span>
+            <span class="avatar-accessory" id="avatar-accessory">🍼</span>
+          </div>
+        </div>
+
+        <div class="life-stats" aria-label="Character stats">
+          <div class="life-stat"><span class="life-stat-label">Age</span><span class="life-stat-value" id="age">0 years</span></div>
+          <div class="life-stat"><span class="life-stat-label">Skills</span><span class="life-stat-value" id="skill">0 / 100</span></div>
+          <div class="life-stat"><span class="life-stat-label">Savings</span><span class="life-stat-value" id="worth">$0</span></div>
+          <div class="life-stat"><span class="life-stat-label">Mood</span><span class="life-stat-value" id="mood">😊 100%</span></div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-labels"><span id="next-milestone">Next: Tiny Toddler</span><span id="next-requirement">Age 2</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-caption"><span id="progress-left">0% there</span><span id="progress-right">28 milestones to billionaire</span></div>
+        </div>
+
+        <div class="choices-heading">
+          <h2>WHAT WILL YOU DO NEXT?</h2>
+          <span>Pick one path — every choice moves life forward</span>
+        </div>
+        <div class="choices" id="choices">
+          <button class="choice" data-action="learn" type="button">
+            <span class="choice-top"><span class="choice-icon">📚</span><span class="choice-risk">Steady</span></span>
+            <span class="choice-title" id="learn-title">Learn & grow</span>
+            <span class="choice-copy" id="learn-copy">Build knowledge that pays off later.</span>
+            <span class="choice-reward" id="learn-reward">+8 skill</span>
+          </button>
+          <button class="choice" data-action="work" type="button">
+            <span class="choice-top"><span class="choice-icon">🧰</span><span class="choice-risk">Reliable</span></span>
+            <span class="choice-title" id="work-title">Earn a little</span>
+            <span class="choice-copy" id="work-copy">Take a small job and save every dollar.</span>
+            <span class="choice-reward" id="work-reward">+$25</span>
+          </button>
+          <button class="choice" data-action="hustle" type="button">
+            <span class="choice-top"><span class="choice-icon">🚀</span><span class="choice-risk">Risky</span></span>
+            <span class="choice-title" id="hustle-title">Take a chance</span>
+            <span class="choice-copy" id="hustle-copy">Try something bold. It could really pay off.</span>
+            <span class="choice-reward" id="hustle-reward">Risk / reward</span>
+          </button>
+          <button class="choice" data-action="invest" type="button">
+            <span class="choice-top"><span class="choice-icon">📈</span><span class="choice-risk">Long game</span></span>
+            <span class="choice-title" id="invest-title">Grow your savings</span>
+            <span class="choice-copy" id="invest-copy">Put money to work and let time do its thing.</span>
+            <span class="choice-reward" id="invest-reward">Start small, think big</span>
+          </button>
+        </div>
+
+        <section class="log" aria-labelledby="log-title">
+          <h2 id="log-title">LIFE HIGHLIGHTS</h2>
+          <ol class="log-list" id="log-list"></ol>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="side-panel">
+          <div class="journey-head"><h2>THE LIFE LADDER</h2><span>28 stages</span></div>
+          <ol class="journey-list" id="journey-list" aria-label="Life milestones"></ol>
+        </section>
+        <section class="side-panel">
+          <h2>YOUR GAME PLAN</h2>
+          <ol class="tips">
+            <li><strong>Learn early</strong> to grow skills.</li>
+            <li><strong>Work and hustle</strong> to build savings.</li>
+            <li><strong>Invest</strong> to grow a fortune.</li>
+            <li>Reach <strong>$1 billion</strong> to win.</li>
+          </ol>
+          <button class="reset-button" id="reset" type="button">Start a new life</button>
+        </section>
+      </aside>
+    </div>
+    <p class="sr-only" id="announcement" aria-live="polite"></p>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (() => {
+      const milestones = [
+        { name: "Poor Baby", age: 0, cash: 0, emoji: "👶", accessory: "🍼", note: "A tiny start, a whole life ahead. Your story begins with an empty pocket and endless possibility." },
+        { name: "Tiny Toddler", age: 2, cash: 0, emoji: "🧒", accessory: "🧸", note: "Every day is a new discovery. The first little steps are yours to make." },
+        { name: "Curious Kid", age: 5, cash: 0, emoji: "👦", accessory: "🪁", note: "Curiosity is your superpower. Big ideas can start small." },
+        { name: "School Star", age: 8, cash: 0, emoji: "🧑‍🎓", accessory: "📚", note: "Keep learning, keep dreaming. You are building a future one lesson at a time." },
+        { name: "Teen Dreamer", age: 13, cash: 0, emoji: "🧑‍🎤", accessory: "🎧", note: "You have plans, energy, and a world of choices ahead." },
+        { name: "First Paycheck", age: 16, cash: 0, emoji: "🧑‍💻", accessory: "💳", note: "Your first earnings! Saving a little now can become a lot later." },
+        { name: "Apprentice", age: 18, cash: 0, emoji: "🧑‍🔧", accessory: "🛠️", note: "The grown-up world is opening up. Find your footing and learn fast." },
+        { name: "Junior Worker", age: 20, cash: 2000, emoji: "🧑‍💼", accessory: "📋", note: "You are getting experience and turning effort into opportunity." },
+        { name: "Skilled Pro", age: 22, cash: 8000, emoji: "👩‍💻", accessory: "💻", note: "Your skills are in demand. The right expertise compounds over time." },
+        { name: "Side-Hustler", age: 24, cash: 20000, emoji: "🧑‍💻", accessory: "⚡", note: "One paycheck is not your only plan. You are building something on the side." },
+        { name: "Freelancer", age: 26, cash: 45000, emoji: "🧑‍🎨", accessory: "🎨", note: "You are making a living from your own talent and initiative." },
+        { name: "Career Climber", age: 28, cash: 90000, emoji: "🧑‍💼", accessory: "📈", note: "Your work is opening doors. Keep choosing growth over comfort." },
+        { name: "Team Lead", age: 30, cash: 180000, emoji: "👩‍💼", accessory: "🤝", note: "You are leading people, projects, and your own future." },
+        { name: "Manager", age: 32, cash: 350000, emoji: "🧑‍💼", accessory: "🗂️", note: "Good decisions multiply through the people and plans you guide." },
+        { name: "Homeowner", age: 34, cash: 600000, emoji: "🧑‍🔑", accessory: "🏡", note: "You have built real security. Your next move could be much bigger." },
+        { name: "Startup Founder", age: 36, cash: 1200000, emoji: "🧑‍🚀", accessory: "💡", note: "You turned an idea into a business. Now it is time to scale." },
+        { name: "Business Owner", age: 38, cash: 2500000, emoji: "🧑‍💼", accessory: "🏢", note: "Your company is growing, and your decisions carry real weight." },
+        { name: "Millionaire", age: 40, cash: 5000000, emoji: "🤑", accessory: "💎", note: "The first million is yours. Wealth is a tool—decide what to build with it." },
+        { name: "Angel Investor", age: 42, cash: 10000000, emoji: "🧑‍💼", accessory: "📊", note: "You are backing bright ideas and helping the next generation rise." },
+        { name: "Executive", age: 44, cash: 25000000, emoji: "🤵", accessory: "🏙️", note: "You are steering a major operation and thinking on a bigger scale." },
+        { name: "Multi-Millionaire", age: 46, cash: 50000000, emoji: "🤑", accessory: "💰", note: "Your investments and ventures are working as hard as you do." },
+        { name: "Venture Capitalist", age: 48, cash: 100000000, emoji: "🧑‍💼", accessory: "📈", note: "You are funding ambitious companies and spotting tomorrow's winners." },
+        { name: "Business Mogul", age: 50, cash: 175000000, emoji: "👔", accessory: "🌆", note: "Your influence reaches across industries. Keep your ambition grounded." },
+        { name: "Centimillionaire", age: 52, cash: 300000000, emoji: "🤑", accessory: "💎", note: "A hundred-million-dollar fortune—and still more horizons to reach." },
+        { name: "Industry Titan", age: 54, cash: 450000000, emoji: "🧑‍💼", accessory: "🏭", note: "You are reshaping an entire industry with the empire you built." },
+        { name: "Tycoon", age: 56, cash: 650000000, emoji: "🤴", accessory: "🏰", note: "Your fortune is enormous. A few smart moves could make history." },
+        { name: "Mega Mogul", age: 58, cash: 850000000, emoji: "🤑", accessory: "🚁", note: "You are almost at the top. One last leap to a billion." },
+        { name: "Billionaire", age: 60, cash: 1000000000, emoji: "👑", accessory: "✨", note: "From a poor baby to a billionaire. You built an extraordinary life!" }
+      ];
+      const saveKey = "lifeLadderSave";
+      const toast = document.querySelector("#toast");
+      const announcement = document.querySelector("#announcement");
+      const logList = document.querySelector("#log-list");
+      let state = loadGame();
+      let toastTimer;
+
+      function loadGame() {
+        const saved = localStorage.getItem(saveKey);
+        if (!saved) return { age: 0, money: 0, skill: 0, mood: 100, actions: 0, log: ["A brand-new life begins."] };
+        try {
+          const parsed = JSON.parse(saved);
+          if (!Number.isFinite(parsed.age) || !Number.isFinite(parsed.money) || !Number.isFinite(parsed.skill)) {
+            throw new Error("Saved game data is incomplete.");
+          }
+          return {
+            age: Math.max(0, Math.floor(parsed.age)),
+            money: Math.max(0, parsed.money),
+            skill: Math.max(0, Math.min(100, parsed.skill)),
+            mood: Math.max(0, Math.min(100, Number(parsed.mood) || 0)),
+            actions: Math.max(0, Math.floor(parsed.actions || 0)),
+            log: Array.isArray(parsed.log) ? parsed.log.slice(0, 5) : ["Welcome back."]
+          };
+        } catch (error) {
+          console.error("Could not load saved Life Ladder progress.", error);
+          return { age: 0, money: 0, skill: 0, mood: 100, actions: 0, log: ["A brand-new life begins."] };
+        }
+      }
+
+      function saveGame() {
+        localStorage.setItem(saveKey, JSON.stringify(state));
+      }
+
+      function formatMoney(value) {
+        if (value >= 1e9) return `$${(value / 1e9).toFixed(value >= 1e10 ? 0 : 1)}B`;
+        if (value >= 1e6) return `$${(value / 1e6).toFixed(value >= 1e8 ? 0 : 1)}M`;
+        if (value >= 1e3) return `$${(value / 1e3).toFixed(value >= 1e5 ? 0 : 1)}K`;
+        return `$${Math.floor(value).toLocaleString()}`;
+      }
+
+      function getLevel() {
+        let level = 0;
+        milestones.forEach((stage, index) => {
+          if (state.age >= stage.age && state.money >= stage.cash) level = index;
+        });
+        return level;
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
+      }
+
+      function addLog(message, amount = null) {
+        state.log.unshift({ message, amount });
+        state.log = state.log.slice(0, 5);
+      }
+
+      function renderLog() {
+        logList.innerHTML = "";
+        state.log.forEach(entry => {
+          const item = document.createElement("li");
+          item.className = "log-entry";
+          const text = typeof entry === "string" ? entry : entry.message;
+          const amount = typeof entry === "string" ? null : entry.amount;
+          const description = document.createElement("strong");
+          description.textContent = text;
+          item.append(description);
+          if (Number.isFinite(amount)) {
+            const gain = document.createElement("span");
+            gain.className = "gain";
+            gain.textContent = `${amount >= 0 ? "+" : "−"}${formatMoney(Math.abs(amount))}`;
+            item.append(gain);
+          }
+          logList.append(item);
+        });
+      }
+
+      function renderMilestones(level) {
+        const list = document.querySelector("#journey-list");
+        list.innerHTML = "";
+        milestones.forEach((stage, index) => {
+          const item = document.createElement("li");
+          item.className = "journey-item" + (index === level ? " current" : "") + (index < level ? " reached" : "");
+          const status = index < level ? "DONE" : index === level ? "NOW" : formatMoney(stage.cash);
+          item.innerHTML = `<span class="journey-icon" aria-hidden="true">${stage.emoji}</span><span>${stage.name}</span><span class="journey-status">${status}</span>`;
+          list.append(item);
+        });
+        const current = list.children[level];
+        if (current) current.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+
+      function render() {
+        const level = getLevel();
+        const stage = milestones[level];
+        const next = milestones[level + 1];
+        document.querySelector("#header-age").textContent = String(state.age);
+        document.querySelector("#header-level").textContent = `${level + 1} / ${milestones.length}`;
+        document.querySelector("#header-worth").textContent = formatMoney(state.money);
+        document.querySelector("#stage-counter").textContent = `MILESTONE ${level + 1} OF ${milestones.length}`;
+        document.querySelector("#hero-kicker").textContent = `AGE ${state.age} · ${state.age === 0 ? "DAY ONE" : `${state.age} YEARS IN`}`;
+        document.querySelector("#hero-title").textContent = stage.name;
+        document.querySelector("#hero-subtitle").textContent = stage.note;
+        document.querySelector("#avatar").textContent = stage.emoji;
+        document.querySelector("#avatar-accessory").textContent = stage.accessory;
+        document.querySelector("#age").textContent = `${state.age} years`;
+        document.querySelector("#skill").textContent = `${state.skill} / 100`;
+        document.querySelector("#worth").textContent = formatMoney(state.money);
+        const moodEmoji = state.mood > 72 ? "😊" : state.mood > 42 ? "🙂" : "😮‍💨";
+        document.querySelector("#mood").textContent = `${moodEmoji} ${state.mood}%`;
+
+        const hero = document.querySelector("#hero-card");
+        const hue = 190 + Math.min(level, 15) * 7;
+        hero.style.background = `radial-gradient(ellipse at 75% 26%, #ffffff43, transparent 23%), linear-gradient(125deg, hsl(${hue} 36% 34%), hsl(${hue + 36} 34% 45%) 55%, hsl(${hue + 62} 34% 47%))`;
+
+        const percentage = next
+          ? Math.min(100, Math.round(Math.min(
+            next.age === 0 ? 1 : state.age / next.age,
+            next.cash === 0 ? 1 : state.money / next.cash
+          ) * 100))
+          : 100;
+        document.querySelector("#next-milestone").textContent = next ? `Next: ${next.name}` : "You reached the top!";
+        document.querySelector("#next-requirement").textContent = next
+          ? `${state.age < next.age ? `Age ${next.age}` : "Age ✓"} · ${state.money < next.cash ? formatMoney(next.cash) : "Savings ✓"}`
+          : "Billionaire status";
+        document.querySelector("#progress-fill").style.width = `${percentage}%`;
+        document.querySelector("#progress-left").textContent = next ? `${percentage}% to next milestone` : "Life goal achieved!";
+        document.querySelector("#progress-right").textContent = `${milestones.length - level - 1} milestones to go`;
+        document.querySelector("#learn-title").textContent = state.skill >= 100 ? "Mentor someone" : state.age < 18 ? "Learn & grow" : "Build your skills";
+        document.querySelector("#learn-copy").textContent = state.age < 18
+          ? "Study, explore, and build a stronger foundation."
+          : "Grow your expertise and unlock better opportunities.";
+        document.querySelector("#learn-reward").textContent = state.skill >= 100 ? "+mood · +experience" : `+${Math.min(12, 100 - state.skill)} skill`;
+        document.querySelector("#work-title").textContent = state.age < 16 ? "Earn allowance" : state.age < 22 ? "Get experience" : "Take a better job";
+        document.querySelector("#work-copy").textContent = "Reliable income grows with your age and skills.";
+        document.querySelector("#work-reward").textContent = `+${formatMoney(workIncome())}`;
+        document.querySelector("#hustle-title").textContent = state.age < 18 ? "Try a little hustle" : state.money > 1e6 ? "Make a big move" : "Start a side hustle";
+        document.querySelector("#hustle-copy").textContent = "A bold idea could pay off—or teach you a lesson.";
+        document.querySelector("#hustle-reward").textContent = `Up to +${formatMoney(hustleIncome() * 2.5)}`;
+        document.querySelector("#invest-title").textContent = state.money < 1000 ? "Start saving" : "Invest & compound";
+        document.querySelector("#invest-copy").textContent = state.money < 1000
+          ? "Build the habit now. Bigger savings grow faster."
+          : "Put your savings to work for the long run.";
+        document.querySelector("#invest-reward").textContent = `+${formatMoney(investmentIncome())} this year`;
+        document.querySelector("#choices").hidden = !next;
+        if (!next) {
+          document.querySelector(".choices-heading h2").textContent = "YOU DID IT!";
+          document.querySelector(".choices-heading span").textContent = "You built a billion-dollar life.";
+        }
+        renderMilestones(level);
+        renderLog();
+      }
+
+      function workIncome() {
+        const ageBase = state.age < 16 ? 25 + state.age * 18 : 180 + (state.age - 15) * 54;
+        const skillBonus = state.skill * (state.age < 16 ? 2 : 38);
+        const wealthBonus = Math.pow(state.money + 1000, .24) * (state.age < 16 ? 2 : 38)
+          + state.money * (state.age < 16 ? .01 : .035);
+        return Math.max(10, Math.floor((ageBase + skillBonus + wealthBonus) * (state.age < 16 ? .35 : 1)));
+      }
+
+      function hustleIncome() {
+        const ageBase = state.age < 16 ? 30 + state.age * 18 : 250 + (state.age - 15) * 46;
+        return Math.floor(ageBase + state.skill * 45 + Math.sqrt(state.money) * 7
+          + state.money * (.25 + state.skill * .002));
+      }
+
+      function investmentIncome() {
+        return Math.round(state.money * (.08 + state.skill * .0025) + Math.max(30, state.age * 18) + state.skill * 30);
+      }
+
+      function advance(action) {
+        if (getLevel() === milestones.length - 1) return;
+        const previousLevel = getLevel();
+        let change = 0;
+        let message = "";
+        if (action === "learn") {
+          if (state.skill < 100) {
+            const gained = Math.min(12, 100 - state.skill);
+            state.skill += gained;
+            change = state.age < 18 ? Math.round((state.age + 1) * 16) : 180;
+            state.money += change;
+            state.mood = Math.min(100, state.mood + 5);
+            message = `Studied hard and gained ${gained} skill`;
+          } else {
+            state.mood = Math.min(100, state.mood + 10);
+            change = Math.round(workIncome() * .55);
+            state.money += change;
+            message = "Shared your knowledge and earned a mentor's bonus";
+          }
+        } else if (action === "work") {
+          change = workIncome();
+          state.money += change;
+          state.mood = Math.max(18, state.mood - 3);
+          message = state.age < 16 ? "Earned money helping out" : "Worked hard and earned a paycheck";
+        } else if (action === "hustle") {
+          const amount = hustleIncome();
+          if (Math.random() < .75 + state.skill * .001) {
+            change = Math.round(amount * (.75 + Math.random() * 1.8));
+            state.money += change;
+            state.mood = Math.min(100, state.mood + 4);
+            message = "Your side hustle paid off";
+          } else {
+            change = -Math.min(Math.round(amount * .35), Math.floor(state.money * .08));
+            state.money = Math.max(0, state.money + change);
+            state.mood = Math.max(15, state.mood - 10);
+            message = "A risky idea didn't work out";
+          }
+        } else if (action === "invest") {
+          change = investmentIncome();
+          state.money += change;
+          state.mood = Math.min(100, state.mood + 2);
+          message = state.money < 1000 ? "Started building a savings habit" : "Your investments grew";
+        }
+
+        state.age += 2;
+        state.actions++;
+        if (Math.random() < .1) {
+          const bonus = Math.max(40, Math.round(state.money * .025 + state.skill * 18));
+          state.money += bonus;
+          change += bonus;
+          message += " · a lucky break added " + formatMoney(bonus);
+        }
+        const newLevel = getLevel();
+        addLog(`${message} · age ${state.age}`, change);
+        saveGame();
+        render();
+        document.querySelector("#avatar").classList.remove("pop");
+        requestAnimationFrame(() => document.querySelector("#avatar").classList.add("pop"));
+        if (newLevel === milestones.length - 1) {
+          showToast("You made it: billionaire status!");
+          announcement.textContent = "You reached billionaire status and completed the Life Ladder.";
+        } else if (newLevel > previousLevel) {
+          const unlocked = milestones[newLevel];
+          showToast(`Milestone unlocked: ${unlocked.name}!`);
+          announcement.textContent = `Congratulations! You reached ${unlocked.name}, milestone ${newLevel + 1} of ${milestones.length}.`;
+        } else {
+          showToast(`${message}. ${formatMoney(state.money)} saved.`);
+          announcement.textContent = `${message}. Age ${state.age}. Net worth ${formatMoney(state.money)}.`;
+        }
+      }
+
+      document.querySelectorAll(".choice").forEach(button => {
+        button.addEventListener("click", () => advance(button.dataset.action));
+      });
+      document.querySelector("#reset").addEventListener("click", () => {
+        if (!window.confirm("Start over as a poor baby? Your current life will be erased.")) return;
+        state = { age: 0, money: 0, skill: 0, mood: 100, actions: 0, log: ["A brand-new life begins."] };
+        localStorage.removeItem(saveKey);
+        render();
+        showToast("A new life begins. Make it count!");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
