@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111522">
   <link rel="icon" href="data:,">
-  <title>Life Ladder — From Baby to Billionaire</title>
+  <title>Life Ladder — 50 Life Stages</title>
   <style>
     :root {
       color-scheme: dark;
@@ -106,6 +106,13 @@
     .choices-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 19px 0 9px; }
     .choices-heading h2 { margin: 0; font-size: 12px; font-weight: 950; }
     .choices-heading span { color: var(--muted); font-size: 9px; }
+    .problem-card { margin-top: 16px; padding: 15px; border: 1px solid #9a765c; border-radius: 14px; background: linear-gradient(145deg, #392b36, #292536); }
+    .problem-card h3 { margin: 0; color: #ffd9a8; font-size: 13px; }
+    .problem-card p { margin: 7px 0 0; color: #d3c7d0; font-size: 10px; line-height: 1.55; }
+    .problem-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .problem-actions button { min-height: 38px; padding: 7px; border: 1px solid #66566d; border-radius: 9px; color: var(--ink); background: #ffffff0d; font-size: 9px; font-weight: 850; cursor: pointer; }
+    .problem-actions button:hover { border-color: var(--gold); background: #ffffff18; }
+    .problem-actions button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .choice {
       position: relative; min-width: 0; min-height: 135px; padding: 12px;
@@ -186,6 +193,7 @@
       .choice { min-height: 139px; padding: 9px 8px; }
       .choice-title { font-size: 10px; }
       .choice-copy { font-size: 8px; }
+      .problem-actions { grid-template-columns: 1fr; }
       .side-column { grid-template-columns: 1fr; }
       .side-panel:last-child { grid-column: auto; }
       .journey-list { max-height: 330px; }
@@ -211,15 +219,15 @@
 
     <section class="intro">
       <p class="eyebrow">Grow up • Make choices • Make it big</p>
-      <h1>From a poor baby to a <span style="color:var(--gold)">billionaire.</span></h1>
-      <p class="intro-copy">Start with nothing, make the choices that shape your life, and climb through 28 milestones on the way to a billion. Learn, work, take chances, and build your future one chapter at a time.</p>
+      <h1>One life. <span style="color:var(--gold)">Fifty possible stages.</span></h1>
+      <p class="intro-copy">Go through 35 required life stages, encounter up to 15 optional surprises, and face 100 possible problems. Look after your health and wellbeing, find support when life gets hard, and see how long your story lasts.</p>
     </section>
 
     <div class="layout">
       <section class="main-panel" aria-labelledby="life-title">
         <div class="life-heading">
           <h2 id="life-title">YOUR LIFE RIGHT NOW</h2>
-          <span class="stage-counter" id="stage-counter">MILESTONE 1 OF 28</span>
+          <span class="stage-counter" id="stage-counter">REQUIRED STAGE 1 OF 35</span>
         </div>
         <div class="hero-card" id="hero-card">
           <div class="hero-copy">
@@ -239,18 +247,28 @@
           <div class="life-stat"><span class="life-stat-label">Skills</span><span class="life-stat-value" id="skill">0 / 100</span></div>
           <div class="life-stat"><span class="life-stat-label">Savings</span><span class="life-stat-value" id="worth">$0</span></div>
           <div class="life-stat"><span class="life-stat-label">Mood</span><span class="life-stat-value" id="mood">😊 100%</span></div>
+          <div class="life-stat"><span class="life-stat-label">Health</span><span class="life-stat-value" id="health">100%</span></div>
         </div>
 
         <div class="progress-card">
           <div class="progress-labels"><span id="next-milestone">Next: Tiny Toddler</span><span id="next-requirement">Age 2</span></div>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-          <div class="progress-caption"><span id="progress-left">0% there</span><span id="progress-right">28 milestones to billionaire</span></div>
+          <div class="progress-caption"><span id="progress-left">0% there</span><span id="progress-right">35 required stages</span></div>
         </div>
 
         <div class="choices-heading">
           <h2>WHAT WILL YOU DO NEXT?</h2>
           <span>Pick one path — every choice moves life forward</span>
         </div>
+        <section class="problem-card" id="problem-card" aria-live="polite" hidden>
+          <h3 id="problem-title"></h3>
+          <p id="problem-copy"></p>
+          <div class="problem-actions">
+            <button type="button" data-problem-action="solve">Get help / solve it</button>
+            <button type="button" data-problem-action="skip">Skip and move on</button>
+            <button type="button" data-problem-action="stay">Stay on this stage longer</button>
+          </div>
+        </section>
         <div class="choices" id="choices">
           <button class="choice" data-action="learn" type="button">
             <span class="choice-top"><span class="choice-icon">📚</span><span class="choice-risk">Steady</span></span>
@@ -286,16 +304,16 @@
 
       <aside class="side-column">
         <section class="side-panel">
-          <div class="journey-head"><h2>THE LIFE LADDER</h2><span>28 stages</span></div>
+          <div class="journey-head"><h2>THE LIFE LADDER</h2><span id="journey-count">35 required · 15 optional</span></div>
           <ol class="journey-list" id="journey-list" aria-label="Life milestones"></ol>
         </section>
         <section class="side-panel">
           <h2>YOUR GAME PLAN</h2>
           <ol class="tips">
-            <li><strong>Learn early</strong> to grow skills.</li>
-            <li><strong>Work and hustle</strong> to build savings.</li>
-            <li><strong>Invest</strong> to grow a fortune.</li>
-            <li>Reach <strong>$1 billion</strong> to win.</li>
+            <li>Keep an eye on <strong>health</strong>, especially after age 58.</li>
+            <li><strong>Solve</strong> problems or skip them at a health risk.</li>
+            <li><strong>Stay longer</strong> once to prepare before deciding.</li>
+            <li>Healthy lives can continue up to <strong>age 114</strong>.</li>
           </ol>
           <button class="reset-button" id="reset" type="button">Start a new life</button>
         </section>
@@ -307,67 +325,218 @@
 
   <script>
     (() => {
-      const milestones = [
-        { name: "Poor Baby", age: 0, cash: 0, emoji: "👶", accessory: "🍼", note: "A tiny start, a whole life ahead. Your story begins with an empty pocket and endless possibility." },
-        { name: "Tiny Toddler", age: 2, cash: 0, emoji: "🧒", accessory: "🧸", note: "Every day is a new discovery. The first little steps are yours to make." },
-        { name: "Curious Kid", age: 5, cash: 0, emoji: "👦", accessory: "🪁", note: "Curiosity is your superpower. Big ideas can start small." },
-        { name: "School Star", age: 8, cash: 0, emoji: "🧑‍🎓", accessory: "📚", note: "Keep learning, keep dreaming. You are building a future one lesson at a time." },
-        { name: "Teen Dreamer", age: 13, cash: 0, emoji: "🧑‍🎤", accessory: "🎧", note: "You have plans, energy, and a world of choices ahead." },
-        { name: "First Paycheck", age: 16, cash: 0, emoji: "🧑‍💻", accessory: "💳", note: "Your first earnings! Saving a little now can become a lot later." },
-        { name: "Apprentice", age: 18, cash: 0, emoji: "🧑‍🔧", accessory: "🛠️", note: "The grown-up world is opening up. Find your footing and learn fast." },
-        { name: "Junior Worker", age: 20, cash: 2000, emoji: "🧑‍💼", accessory: "📋", note: "You are getting experience and turning effort into opportunity." },
-        { name: "Skilled Pro", age: 22, cash: 8000, emoji: "👩‍💻", accessory: "💻", note: "Your skills are in demand. The right expertise compounds over time." },
-        { name: "Side-Hustler", age: 24, cash: 20000, emoji: "🧑‍💻", accessory: "⚡", note: "One paycheck is not your only plan. You are building something on the side." },
-        { name: "Freelancer", age: 26, cash: 45000, emoji: "🧑‍🎨", accessory: "🎨", note: "You are making a living from your own talent and initiative." },
-        { name: "Career Climber", age: 28, cash: 90000, emoji: "🧑‍💼", accessory: "📈", note: "Your work is opening doors. Keep choosing growth over comfort." },
-        { name: "Team Lead", age: 30, cash: 180000, emoji: "👩‍💼", accessory: "🤝", note: "You are leading people, projects, and your own future." },
-        { name: "Manager", age: 32, cash: 350000, emoji: "🧑‍💼", accessory: "🗂️", note: "Good decisions multiply through the people and plans you guide." },
-        { name: "Homeowner", age: 34, cash: 600000, emoji: "🧑‍🔑", accessory: "🏡", note: "You have built real security. Your next move could be much bigger." },
-        { name: "Startup Founder", age: 36, cash: 1200000, emoji: "🧑‍🚀", accessory: "💡", note: "You turned an idea into a business. Now it is time to scale." },
-        { name: "Business Owner", age: 38, cash: 2500000, emoji: "🧑‍💼", accessory: "🏢", note: "Your company is growing, and your decisions carry real weight." },
-        { name: "Millionaire", age: 40, cash: 5000000, emoji: "🤑", accessory: "💎", note: "The first million is yours. Wealth is a tool—decide what to build with it." },
-        { name: "Angel Investor", age: 42, cash: 10000000, emoji: "🧑‍💼", accessory: "📊", note: "You are backing bright ideas and helping the next generation rise." },
-        { name: "Executive", age: 44, cash: 25000000, emoji: "🤵", accessory: "🏙️", note: "You are steering a major operation and thinking on a bigger scale." },
-        { name: "Multi-Millionaire", age: 46, cash: 50000000, emoji: "🤑", accessory: "💰", note: "Your investments and ventures are working as hard as you do." },
-        { name: "Venture Capitalist", age: 48, cash: 100000000, emoji: "🧑‍💼", accessory: "📈", note: "You are funding ambitious companies and spotting tomorrow's winners." },
-        { name: "Business Mogul", age: 50, cash: 175000000, emoji: "👔", accessory: "🌆", note: "Your influence reaches across industries. Keep your ambition grounded." },
-        { name: "Centimillionaire", age: 52, cash: 300000000, emoji: "🤑", accessory: "💎", note: "A hundred-million-dollar fortune—and still more horizons to reach." },
-        { name: "Industry Titan", age: 54, cash: 450000000, emoji: "🧑‍💼", accessory: "🏭", note: "You are reshaping an entire industry with the empire you built." },
-        { name: "Tycoon", age: 56, cash: 650000000, emoji: "🤴", accessory: "🏰", note: "Your fortune is enormous. A few smart moves could make history." },
-        { name: "Mega Mogul", age: 58, cash: 850000000, emoji: "🤑", accessory: "🚁", note: "You are almost at the top. One last leap to a billion." },
-        { name: "Billionaire", age: 60, cash: 1000000000, emoji: "👑", accessory: "✨", note: "From a poor baby to a billionaire. You built an extraordinary life!" }
+      const requiredStages = [
+        ["Newborn", "👶", "🍼", "A tiny beginning, with a whole life ahead."],
+        ["First Steps", "🧒", "🧸", "The world is new, and every little discovery matters."],
+        ["Little Explorer", "🧒", "🪁", "Curiosity helps you find your way."],
+        ["Preschool Days", "🧒", "🎨", "Play, stories, and new friends shape your days."],
+        ["Early Learner", "🧑‍🎓", "📚", "Small lessons become the start of big ideas."],
+        ["School Kid", "🧑‍🎓", "✏️", "You practice, ask questions, and keep growing."],
+        ["Curious Student", "🧑‍🎓", "🔭", "Interests begin to turn into real skills."],
+        ["Tween Years", "🧑", "🎮", "You are discovering what makes you, you."],
+        ["Young Teen", "🧑", "🎧", "New responsibilities arrive alongside new choices."],
+        ["Teen Dreamer", "🧑‍🎤", "🌟", "Plans and possibilities start to take shape."],
+        ["High-School Chapter", "🧑‍🎓", "🎓", "You work toward goals at your own pace."],
+        ["First Independence", "🧑", "🗝️", "More freedom means learning how to choose well."],
+        ["Student or Trainee", "🧑‍💻", "📖", "Practice and patience build a strong foundation."],
+        ["First Job", "🧑‍💼", "💳", "Your effort starts bringing in your own earnings."],
+        ["Finding Your Feet", "🧑‍🔧", "🛠️", "You learn by trying, adjusting, and trying again."],
+        ["Early Career", "🧑‍💻", "💻", "Your skills open doors to new opportunities."],
+        ["Growing Confidence", "🧑‍💼", "📈", "Experience helps you trust your judgment."],
+        ["Independent Adult", "🧑", "🗺️", "You shape a routine and a direction that fit you."],
+        ["Building Community", "🧑‍🤝‍🧑", "🤝", "Friendships and support make a difference."],
+        ["Career Builder", "🧑‍💼", "🧰", "Steady effort turns into meaningful progress."],
+        ["Making a Home", "🧑‍🔑", "🏡", "You create a place and habits that feel like yours."],
+        ["New Responsibilities", "🧑‍💼", "📋", "You balance commitments with what matters most."],
+        ["Mid-Career", "🧑‍💻", "🧭", "Your experience gives you more ways to contribute."],
+        ["Team Leader", "🧑‍💼", "🤝", "You help people work toward something together."],
+        ["Family and Friends", "🧑‍🤝‍🧑", "💛", "Relationships bring their own joys and challenges."],
+        ["Changing Priorities", "🧑", "⚖️", "You make room for the things that matter now."],
+        ["Experienced Professional", "🧑‍💼", "🏅", "You have learned how to handle a tougher challenge."],
+        ["Midlife Reflection", "🧑", "🌅", "You look back, learn, and decide what comes next."],
+        ["A New Chapter", "🧑", "📘", "A change of direction can open unexpected doors."],
+        ["Giving Back", "🧑‍🤝‍🧑", "🎁", "Your time and knowledge can help others thrive."],
+        ["Later Career", "🧑‍💼", "🌿", "You choose where to spend your energy and expertise."],
+        ["Seasoned Mentor", "🧑‍🏫", "🗣️", "What you have learned can make someone else's path easier."],
+        ["Next Horizon", "🧑", "🌄", "You plan for a future with more room to breathe."],
+        ["Older Adulthood", "🧓", "☕", "A slower rhythm can make space for new joys."],
+        ["Elder Years", "🧓", "✨", "Your story is still unfolding, one year at a time."]
+      ].map((stage, index, stages) => ({
+        name: stage[0], age: Math.round(index * 114 / (stages.length - 1)),
+        emoji: stage[1], accessory: stage[2], note: stage[3]
+      }));
+      const optionalStages = [
+        ["Surprise Scholarship", "🎓", "A surprise scholarship gives your plans a welcome boost.", "good"],
+        ["Unexpected Mentor", "🧑‍🏫", "Someone experienced offers advice at just the right time.", "good"],
+        ["Local Hero Moment", "🦸", "You help your neighborhood solve a small but important problem.", "good"],
+        ["Lucky Find", "🍀", "A lost keepsake finds its way back to you.", "odd"],
+        ["New Pet", "🐕", "A furry friend brings responsibility and plenty of joy.", "good"],
+        ["Viral Hobby", "📱", "A hobby catches on online, briefly making you a tiny celebrity.", "odd"],
+        ["Dream Trip", "✈️", "A chance trip gives you a refreshing change of scene.", "good"],
+        ["Career Detour", "🛤️", "A surprising detour leads to a different kind of opportunity.", "odd"],
+        ["Houseplant Empire", "🪴", "Your plant collection has outgrown every windowsill.", "odd"],
+        ["Unplanned Move", "📦", "A sudden move means rebuilding your routine somewhere new.", "bad"],
+        ["Mysterious Package", "📦", "A package arrives with your name on it, but no explanation.", "odd"],
+        ["Time-Capsule Discovery", "🕰️", "You uncover a time capsule that reconnects you with the past.", "odd"],
+        ["Neighborhood Legend", "🏆", "A harmless local story turns you into a neighborhood legend.", "good"],
+        ["Invention That Works", "💡", "A little experiment unexpectedly solves a real problem.", "good"],
+        ["Quiet Year Offline", "🌱", "You step away from the noise and find a calmer rhythm.", "good"]
+      ].map((stage, index) => ({ id: index, name: stage[0], emoji: stage[1], note: stage[2], kind: stage[3] }));
+      const problems = [
+        ["A lingering cold", "A seasonal cold leaves you tired and behind on your plans.", 1],
+        ["A stubborn flu", "A rough bout of flu makes rest and support important.", 2],
+        ["A sprained ankle", "A misstep leaves your ankle sore and slows you down.", 2],
+        ["A food allergy scare", "A meal causes an unexpected reaction; getting help matters.", 3, "fatal"],
+        ["Food insecurity", "You are not sure where your next meal will come from; community support can help.", 2, null, "basic-needs"],
+        ["Severe hunger", "Going without food has left you dangerously weak; getting food and support is urgent.", 3, "fatal", "basic-needs"],
+        ["A severe depression crisis", "You feel overwhelmed and hopeless; trusted people and professional support can help, and delaying care can be life-threatening.", 3, "fatal", "mental"],
+        ["A stomach bug", "A stomach bug leaves you weak for a little while.", 2],
+        ["A persistent cough", "A cough hangs around longer than you expected.", 2],
+        ["A minor burn", "A kitchen mishap leaves a small burn to care for.", 1],
+        ["A sports injury", "You strain a muscle during an activity you enjoy.", 2],
+        ["A sudden fever", "A fever forces you to pause and look after yourself.", 2],
+        ["A missed medication refill", "You realize a regular prescription is running low.", 2],
+        ["A dehydration scare", "A busy day leaves you light-headed and short on fluids.", 1],
+        ["A sleep problem", "Several restless nights make everything feel harder.", 1],
+        ["A painful back", "A sore back makes your usual tasks uncomfortable.", 2],
+        ["An unexpected diagnosis", "A health check finds something that needs follow-up care.", 3],
+        ["A lost wallet", "Your wallet goes missing with cards and some cash inside.", 1],
+        ["A broken phone", "Your phone stops working just when you need it.", 1],
+        ["A leaky roof", "Rain reveals a leak that needs a timely repair.", 2],
+        ["A broken appliance", "An essential appliance stops working at home.", 1],
+        ["A surprise bill", "An unexpected bill puts pressure on your budget.", 2],
+        ["A delayed paycheck", "Your paycheck is delayed, tightening your plans.", 2],
+        ["A damaged school project", "An accident damages a project you worked hard on.", 1],
+        ["A lost set of keys", "You cannot find your keys and are locked out.", 1],
+        ["A computer crash", "Your computer fails before you have backed up your work.", 2],
+        ["A broken pair of glasses", "Your glasses break and need a quick repair or replacement.", 2],
+        ["A flooded basement", "A heavy storm leaves water where it should not be.", 3],
+        ["A car breakdown", "Your ride breaks down far from where you need to be.", 2],
+        ["A power outage", "The lights go out during a busy evening.", 1],
+        ["A travel delay", "A delayed connection strands you for a few extra hours.", 1],
+        ["A misplaced document", "A document you need has disappeared from its usual spot.", 1],
+        ["A damaged package", "Something you ordered arrives broken.", 1],
+        ["A noisy neighbor", "Loud late-night noise makes it hard to rest.", 1],
+        ["A friendship misunderstanding", "A friend misreads something you said.", 1],
+        ["A group-project disagreement", "Your group cannot agree on how to finish its work.", 1],
+        ["A forgotten birthday", "You forgot an important birthday and need to make amends.", 1],
+        ["A lonely weekend", "Plans fall through and the weekend feels isolating.", 1],
+        ["A family argument", "A disagreement at home leaves everyone frustrated.", 2],
+        ["A difficult apology", "You need to own a mistake and repair trust.", 1],
+        ["A canceled celebration", "Bad weather cancels an event you were looking forward to.", 1],
+        ["A teammate lets you down", "Someone misses their part of a shared commitment.", 2],
+        ["A rumor spreads", "A rumor causes awkwardness until the facts are clear.", 2],
+        ["A long-distance goodbye", "Someone important moves far away.", 2],
+        ["A lost keepsake", "A meaningful object goes missing.", 1],
+        ["A missed deadline", "You miss a deadline and need to explain what happened.", 2],
+        ["A tough exam", "An important exam goes worse than you hoped.", 1],
+        ["A rejected application", "An application you cared about is turned down.", 1],
+        ["A confusing assignment", "Instructions are unclear and the due date is close.", 1],
+        ["A difficult presentation", "Nerves make a presentation harder than expected.", 1],
+        ["A disappointing result", "A result falls short despite your effort.", 1],
+        ["A lost library book", "A library book goes missing just before it is due.", 1],
+        ["A scholarship deadline", "You nearly miss a deadline for financial support.", 2],
+        ["A schedule clash", "Two important commitments end up at the same time.", 1],
+        ["A school policy change", "A new rule means reworking a plan you already made.", 1],
+        ["A job interview setback", "An interview takes an unexpected turn.", 2],
+        ["A project gets canceled", "A project you have invested in is suddenly paused.", 2],
+        ["A demanding workload", "Too many tasks arrive at once and rest gets squeezed out.", 2],
+        ["A difficult manager", "A manager's unclear expectations make work stressful.", 2],
+        ["A workplace mistake", "A small work mistake needs to be corrected quickly.", 2],
+        ["A job offer falls through", "An offer you were counting on is withdrawn.", 2],
+        ["A missed promotion", "A promotion goes to someone else this time.", 1],
+        ["A strained work relationship", "Tension with a coworker makes collaboration difficult.", 2],
+        ["A client changes the plan", "A client changes the requirements late in the project.", 2],
+        ["A business partner disagrees", "You and a partner want different things for a project.", 2],
+        ["A customer complaint", "An unhappy customer needs a thoughtful response.", 1],
+        ["A small business loss", "A slow week leaves your side project short on cash.", 2],
+        ["An overdue invoice", "A payment you were expecting is late.", 2],
+        ["A contract mix-up", "A detail in an agreement was misunderstood.", 2],
+        ["A work trip goes wrong", "A travel mix-up complicates an important work visit.", 2],
+        ["A burnout warning", "Exhaustion is making it clear that your pace is unsustainable.", 3],
+        ["A rent increase", "Your housing costs rise with little warning.", 2],
+        ["A home repair emergency", "A repair cannot wait and will cost more than planned.", 3],
+        ["A savings setback", "An urgent expense eats into your savings.", 2],
+        ["Extreme poverty", "You cannot reliably afford essentials like food or safe shelter; urgent community support is available.", 3, "fatal", "basic-needs"],
+        ["A payment mix-up", "A payment is sent to the wrong place and needs tracing.", 2],
+        ["A risky investment drops", "An investment loses value after a market swing.", 2],
+        ["A tax paperwork tangle", "A missing form makes your paperwork more complicated.", 2],
+        ["A stolen bicycle", "Your bicycle is taken from outside a familiar place.", 2],
+        ["A storm warning", "A severe storm is approaching and plans need to change.", 3],
+        ["A neighborhood water outage", "A local water outage disrupts the day.", 2],
+        ["A smoke alarm scare", "A smoke alarm sends everyone outside while the source is checked.", 2],
+        ["A minor traffic collision", "A minor collision leaves you shaken and dealing with paperwork.", 2],
+        ["A hiking route mistake", "A wrong turn makes a familiar walk much longer.", 2],
+        ["A broken handrail", "A loose handrail at home needs urgent attention.", 2],
+        ["A community event mishap", "A small mishap threatens an event you are helping organize.", 1],
+        ["A lost pet", "A pet slips away, and the search needs patience and help.", 3],
+        ["A garden pest invasion", "Pests damage the garden you have been tending.", 1],
+        ["A surprise costume mix-up", "You arrive at a themed event wearing the completely wrong outfit.", 1],
+        ["A neighborhood goose standoff", "A very confident goose blocks your usual path.", 1],
+        ["A runaway birthday cake", "A cake slides off its stand just before the party.", 1],
+        ["A wardrobe malfunction", "A button pops off right before an important event.", 1],
+        ["A tiny kitchen flood", "A forgotten tap turns a small cleanup into a bigger one.", 2],
+        ["A suspiciously lucky day", "A string of coincidences makes you wonder what is going on.", 1],
+        ["A sudden health emergency", "A serious health emergency needs immediate professional help.", 3, "fatal"],
+        ["A dangerous infection", "A serious infection is getting worse and needs urgent treatment.", 3, "fatal"],
+        ["A severe allergic reaction", "A severe reaction can become life-threatening without urgent care.", 3, "fatal"],
+        ["A serious accident", "A serious accident leaves you injured and needing immediate help.", 3, "fatal"],
+        ["A major illness", "A major illness disrupts daily life and needs sustained care.", 3, "fatal"],
+        ["A frightening diagnosis", "A difficult diagnosis calls for support and professional care.", 3]
       ];
       const saveKey = "lifeLadderSave";
       const toast = document.querySelector("#toast");
       const announcement = document.querySelector("#announcement");
       const logList = document.querySelector("#log-list");
+      const problemCard = document.querySelector("#problem-card");
       let state = loadGame();
       let toastTimer;
 
+      function newGameState() {
+        return {
+          age: 0, money: 0, skill: 0, mood: 100, health: 100, actions: 0,
+          optionalStages: [], pendingProblem: null, dead: false, deathMessage: "",
+          log: ["A brand-new life begins."]
+        };
+      }
+
       function loadGame() {
         const saved = localStorage.getItem(saveKey);
-        if (!saved) return { age: 0, money: 0, skill: 0, mood: 100, actions: 0, log: ["A brand-new life begins."] };
+        if (!saved) return newGameState();
         try {
           const parsed = JSON.parse(saved);
           if (!Number.isFinite(parsed.age) || !Number.isFinite(parsed.money) || !Number.isFinite(parsed.skill)) {
             throw new Error("Saved game data is incomplete.");
           }
           return {
-            age: Math.max(0, Math.floor(parsed.age)),
+            age: Math.max(0, Math.min(114, Math.floor(parsed.age))),
             money: Math.max(0, parsed.money),
             skill: Math.max(0, Math.min(100, parsed.skill)),
             mood: Math.max(0, Math.min(100, Number(parsed.mood) || 0)),
             actions: Math.max(0, Math.floor(parsed.actions || 0)),
+            health: Math.max(0, Math.min(100, Number.isFinite(parsed.health) ? parsed.health : 100)),
+            optionalStages: Array.isArray(parsed.optionalStages)
+              ? [...new Set(parsed.optionalStages.filter(id => Number.isInteger(id) && id >= 0 && id < optionalStages.length))]
+              : [],
+            pendingProblem: Number.isInteger(parsed.pendingProblem) && parsed.pendingProblem >= 0 && parsed.pendingProblem < problems.length
+              ? { id: parsed.pendingProblem, stayed: Boolean(parsed.problemStayed) }
+              : null,
+            dead: Boolean(parsed.dead),
+            deathMessage: typeof parsed.deathMessage === "string" ? parsed.deathMessage : "",
             log: Array.isArray(parsed.log) ? parsed.log.slice(0, 5) : ["Welcome back."]
           };
         } catch (error) {
           console.error("Could not load saved Life Ladder progress.", error);
-          return { age: 0, money: 0, skill: 0, mood: 100, actions: 0, log: ["A brand-new life begins."] };
+          return newGameState();
         }
       }
 
       function saveGame() {
-        localStorage.setItem(saveKey, JSON.stringify(state));
+        localStorage.setItem(saveKey, JSON.stringify({
+          ...state,
+          pendingProblem: state.pendingProblem ? state.pendingProblem.id : null,
+          problemStayed: Boolean(state.pendingProblem && state.pendingProblem.stayed)
+        }));
       }
 
       function formatMoney(value) {
@@ -379,8 +548,8 @@
 
       function getLevel() {
         let level = 0;
-        milestones.forEach((stage, index) => {
-          if (state.age >= stage.age && state.money >= stage.cash) level = index;
+        requiredStages.forEach((stage, index) => {
+          if (state.age >= stage.age) level = index;
         });
         return level;
       }
@@ -420,11 +589,35 @@
       function renderMilestones(level) {
         const list = document.querySelector("#journey-list");
         list.innerHTML = "";
-        milestones.forEach((stage, index) => {
+        requiredStages.forEach((stage, index) => {
           const item = document.createElement("li");
           item.className = "journey-item" + (index === level ? " current" : "") + (index < level ? " reached" : "");
-          const status = index < level ? "DONE" : index === level ? "NOW" : formatMoney(stage.cash);
-          item.innerHTML = `<span class="journey-icon" aria-hidden="true">${stage.emoji}</span><span>${stage.name}</span><span class="journey-status">${status}</span>`;
+          const icon = document.createElement("span");
+          icon.className = "journey-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = stage.emoji;
+          const name = document.createElement("span");
+          name.textContent = stage.name;
+          const status = document.createElement("span");
+          status.className = "journey-status";
+          status.textContent = index < level ? "DONE" : index === level ? "NOW" : `AGE ${stage.age}`;
+          item.append(icon, name, status);
+          list.append(item);
+        });
+        optionalStages.forEach(stage => {
+          const found = state.optionalStages.includes(stage.id);
+          const item = document.createElement("li");
+          item.className = "journey-item" + (found ? " reached" : "");
+          const icon = document.createElement("span");
+          icon.className = "journey-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = found ? stage.emoji : "❔";
+          const name = document.createElement("span");
+          name.textContent = found ? stage.name : "Surprise stage";
+          const status = document.createElement("span");
+          status.className = "journey-status";
+          status.textContent = found ? "FOUND" : "OPTIONAL";
+          item.append(icon, name, status);
           list.append(item);
         });
         const current = list.children[level];
@@ -433,15 +626,15 @@
 
       function render() {
         const level = getLevel();
-        const stage = milestones[level];
-        const next = milestones[level + 1];
+        const stage = requiredStages[level];
+        const next = requiredStages[level + 1];
         document.querySelector("#header-age").textContent = String(state.age);
-        document.querySelector("#header-level").textContent = `${level + 1} / ${milestones.length}`;
+        document.querySelector("#header-level").textContent = `${level + 1} / ${requiredStages.length}`;
         document.querySelector("#header-worth").textContent = formatMoney(state.money);
-        document.querySelector("#stage-counter").textContent = `MILESTONE ${level + 1} OF ${milestones.length}`;
+        document.querySelector("#stage-counter").textContent = `REQUIRED STAGE ${level + 1} OF ${requiredStages.length}`;
         document.querySelector("#hero-kicker").textContent = `AGE ${state.age} · ${state.age === 0 ? "DAY ONE" : `${state.age} YEARS IN`}`;
-        document.querySelector("#hero-title").textContent = stage.name;
-        document.querySelector("#hero-subtitle").textContent = stage.note;
+        document.querySelector("#hero-title").textContent = state.dead ? "Life Complete" : stage.name;
+        document.querySelector("#hero-subtitle").textContent = state.dead ? state.deathMessage : stage.note;
         document.querySelector("#avatar").textContent = stage.emoji;
         document.querySelector("#avatar-accessory").textContent = stage.accessory;
         document.querySelector("#age").textContent = `${state.age} years`;
@@ -449,24 +642,22 @@
         document.querySelector("#worth").textContent = formatMoney(state.money);
         const moodEmoji = state.mood > 72 ? "😊" : state.mood > 42 ? "🙂" : "😮‍💨";
         document.querySelector("#mood").textContent = `${moodEmoji} ${state.mood}%`;
+        document.querySelector("#health").textContent = `${state.health}%`;
 
         const hero = document.querySelector("#hero-card");
         const hue = 190 + Math.min(level, 15) * 7;
         hero.style.background = `radial-gradient(ellipse at 75% 26%, #ffffff43, transparent 23%), linear-gradient(125deg, hsl(${hue} 36% 34%), hsl(${hue + 36} 34% 45%) 55%, hsl(${hue + 62} 34% 47%))`;
 
-        const percentage = next
-          ? Math.min(100, Math.round(Math.min(
-            next.age === 0 ? 1 : state.age / next.age,
-            next.cash === 0 ? 1 : state.money / next.cash
-          ) * 100))
-          : 100;
-        document.querySelector("#next-milestone").textContent = next ? `Next: ${next.name}` : "You reached the top!";
-        document.querySelector("#next-requirement").textContent = next
-          ? `${state.age < next.age ? `Age ${next.age}` : "Age ✓"} · ${state.money < next.cash ? formatMoney(next.cash) : "Savings ✓"}`
-          : "Billionaire status";
+        const percentage = next ? Math.min(100, Math.round(state.age / Math.max(1, next.age) * 100)) : 100;
+        document.querySelector("#next-milestone").textContent = state.dead
+          ? "Life's journey is complete"
+          : next ? `Next: ${next.name}` : "All required stages reached";
+        document.querySelector("#next-requirement").textContent = state.dead
+          ? "Start a new life to play again"
+          : next ? `Age ${next.age}` : `Age ${state.age} · lifespan limit 114`;
         document.querySelector("#progress-fill").style.width = `${percentage}%`;
-        document.querySelector("#progress-left").textContent = next ? `${percentage}% to next milestone` : "Life goal achieved!";
-        document.querySelector("#progress-right").textContent = `${milestones.length - level - 1} milestones to go`;
+        document.querySelector("#progress-left").textContent = next ? `${percentage}% to next stage` : "All required stages reached";
+        document.querySelector("#progress-right").textContent = `${requiredStages.length - level - 1} stages to go`;
         document.querySelector("#learn-title").textContent = state.skill >= 100 ? "Mentor someone" : state.age < 18 ? "Learn & grow" : "Build your skills";
         document.querySelector("#learn-copy").textContent = state.age < 18
           ? "Study, explore, and build a stronger foundation."
@@ -483,10 +674,18 @@
           ? "Build the habit now. Bigger savings grow faster."
           : "Put your savings to work for the long run.";
         document.querySelector("#invest-reward").textContent = `+${formatMoney(investmentIncome())} this year`;
-        document.querySelector("#choices").hidden = !next;
-        if (!next) {
-          document.querySelector(".choices-heading h2").textContent = "YOU DID IT!";
-          document.querySelector(".choices-heading span").textContent = "You built a billion-dollar life.";
+        document.querySelector("#choices").hidden = state.dead || Boolean(state.pendingProblem);
+        document.querySelector(".choices-heading h2").textContent = state.dead ? "LIFE COMPLETE" : "WHAT WILL YOU DO NEXT?";
+        document.querySelector(".choices-heading span").textContent = state.dead
+          ? "Your life story has ended."
+          : state.pendingProblem ? "Choose how to handle this problem." : "Pick one path — every choice moves life forward";
+        problemCard.hidden = state.dead || !state.pendingProblem;
+        if (state.pendingProblem) {
+          const problem = problems[state.pendingProblem.id];
+          document.querySelector("#problem-title").textContent = problem[0];
+          document.querySelector("#problem-copy").textContent = `${problem[1]} ${state.pendingProblem.stayed ? "You stayed for a little longer; decide what to do now." : "How will you respond?"}`;
+          const stayButton = document.querySelector('[data-problem-action="stay"]');
+          stayButton.hidden = state.pendingProblem.stayed;
         }
         renderMilestones(level);
         renderLog();
@@ -510,8 +709,47 @@
         return Math.round(state.money * (.08 + state.skill * .0025) + Math.max(30, state.age * 18) + state.skill * 30);
       }
 
+      function endLife(message) {
+        state.dead = true;
+        state.deathMessage = message;
+        state.pendingProblem = null;
+        addLog(message);
+      }
+
+      function checkEndOfLife() {
+        if (state.health <= 0) {
+          endLife(`A serious problem ended your life at age ${state.age}.`);
+        } else if (state.age >= 58 && state.health < 35) {
+          state.age = 58;
+          endLife("Health challenges ended your life at age 58.");
+        } else if (state.age >= 114) {
+          state.age = 114;
+          endLife("You reached age 114 after a long life.");
+        }
+      }
+
+      function findOptionalStage() {
+        const available = optionalStages.filter(stage => !state.optionalStages.includes(stage.id));
+        if (!available.length) return null;
+        const stage = available[Math.floor(Math.random() * available.length)];
+        state.optionalStages.push(stage.id);
+        if (stage.kind === "good") {
+          state.mood = Math.min(100, state.mood + 8);
+          state.health = Math.min(100, state.health + 3);
+          state.money += Math.max(50, Math.round(workIncome() * .4));
+        } else if (stage.kind === "bad") {
+          state.mood = Math.max(0, state.mood - 5);
+          state.health = Math.max(0, state.health - 4);
+        } else {
+          state.mood = Math.min(100, state.mood + 4);
+          state.skill = Math.min(100, state.skill + 2);
+        }
+        checkEndOfLife();
+        return stage;
+      }
+
       function advance(action) {
-        if (getLevel() === milestones.length - 1) return;
+        if (state.dead || state.pendingProblem) return;
         const previousLevel = getLevel();
         let change = 0;
         let message = "";
@@ -554,7 +792,7 @@
           message = state.money < 1000 ? "Started building a savings habit" : "Your investments grew";
         }
 
-        state.age += 2;
+        state.age = Math.min(114, state.age + 2);
         state.actions++;
         if (Math.random() < .1) {
           const bonus = Math.max(40, Math.round(state.money * .025 + state.skill * 18));
@@ -564,29 +802,116 @@
         }
         const newLevel = getLevel();
         addLog(`${message} · age ${state.age}`, change);
+        checkEndOfLife();
+        let optionalStage = null;
+        if (!state.dead && Math.random() < .15) {
+          optionalStage = findOptionalStage();
+          if (optionalStage) addLog(`Optional stage: ${optionalStage.name}`);
+        }
+        if (!state.dead && !optionalStage && Math.random() < .24) {
+          const problemId = Math.floor(Math.random() * problems.length);
+          state.pendingProblem = { id: problemId, stayed: false };
+          addLog(`A problem came up: ${problems[problemId][0]}`);
+        }
         saveGame();
         render();
         document.querySelector("#avatar").classList.remove("pop");
         requestAnimationFrame(() => document.querySelector("#avatar").classList.add("pop"));
-        if (newLevel === milestones.length - 1) {
-          showToast("You made it: billionaire status!");
-          announcement.textContent = "You reached billionaire status and completed the Life Ladder.";
+        if (state.dead) {
+          showToast(state.deathMessage);
+          announcement.textContent = state.deathMessage;
+        } else if (state.pendingProblem) {
+          showToast("A problem came up. Choose how to handle it.");
+          announcement.textContent = `Problem: ${problems[state.pendingProblem.id][0]}.`;
+        } else if (optionalStage) {
+          showToast(`Optional stage: ${optionalStage.name}!`);
+          announcement.textContent = `${optionalStage.name}. ${optionalStage.note}`;
         } else if (newLevel > previousLevel) {
-          const unlocked = milestones[newLevel];
-          showToast(`Milestone unlocked: ${unlocked.name}!`);
-          announcement.textContent = `Congratulations! You reached ${unlocked.name}, milestone ${newLevel + 1} of ${milestones.length}.`;
+          const unlocked = requiredStages[newLevel];
+          showToast(`Stage reached: ${unlocked.name}!`);
+          announcement.textContent = `You reached ${unlocked.name}, required stage ${newLevel + 1} of ${requiredStages.length}.`;
         } else {
           showToast(`${message}. ${formatMoney(state.money)} saved.`);
           announcement.textContent = `${message}. Age ${state.age}. Net worth ${formatMoney(state.money)}.`;
         }
       }
 
+      function handleProblem(action) {
+        if (!state.pendingProblem || state.dead) return;
+        const problem = problems[state.pendingProblem.id];
+        let change = 0;
+        if (action === "stay") {
+          if (state.pendingProblem.stayed) return;
+          state.pendingProblem.stayed = true;
+          state.age = Math.min(114, state.age + 1);
+          state.health = Math.min(100, state.health + 3);
+          state.skill = Math.min(100, state.skill + 2);
+          state.mood = Math.min(100, state.mood + 2);
+          checkEndOfLife();
+          if (!state.dead) {
+            addLog(`Stayed longer to prepare for ${problem[0]}`);
+          }
+        } else if (action === "solve") {
+          const cost = problem[4] === "mental" || problem[4] === "basic-needs"
+            ? 0
+            : Math.round(problem[2] * 100 + state.age * 4);
+          if (state.money >= cost) {
+            state.money -= cost;
+            change = -cost;
+          } else {
+            state.health = Math.max(0, state.health - problem[2] * 3);
+            state.mood = Math.max(0, state.mood - 4);
+          }
+          state.health = Math.min(100, state.health + (problem[4] === "basic-needs" ? 15 : 5));
+          if (problem[4] === "mental") {
+            state.mood = Math.min(100, state.mood + 20);
+          } else if (problem[4] === "basic-needs") {
+            state.mood = Math.min(100, state.mood + 8);
+          }
+          state.age = Math.min(114, state.age + 1);
+          state.pendingProblem = null;
+          checkEndOfLife();
+          if (!state.dead) addLog(`Worked through ${problem[0]}`, change);
+        } else if (action === "skip") {
+          state.health = Math.max(0, state.health - problem[2] * 7);
+          state.mood = Math.max(0, state.mood - problem[2] * 3);
+          state.age = Math.min(114, state.age + 1);
+          state.pendingProblem = null;
+          const fatalRisk = problem[3] === "fatal" && Math.random() < .2;
+          if (fatalRisk) {
+            endLife(`Skipping ${problem[0].toLowerCase()} had a fatal consequence at age ${state.age}.`);
+          } else {
+            checkEndOfLife();
+          }
+          if (!state.dead) addLog(`Skipped ${problem[0]}; health took a hit`);
+        } else {
+          return;
+        }
+        saveGame();
+        render();
+        if (state.dead) {
+          showToast(state.deathMessage);
+          announcement.textContent = state.deathMessage;
+        } else if (action === "stay") {
+          showToast("You stayed on this stage a little longer.");
+          announcement.textContent = "You stayed on this stage to prepare. The problem is still waiting.";
+        } else {
+          showToast(action === "solve" ? `You handled ${problem[0]}.` : `You moved on from ${problem[0]}.`);
+          announcement.textContent = action === "solve"
+            ? `You handled ${problem[0]}. Age ${state.age}. Health ${state.health} percent.`
+            : `You skipped ${problem[0]}. Age ${state.age}. Health ${state.health} percent.`;
+        }
+      }
+
       document.querySelectorAll(".choice").forEach(button => {
         button.addEventListener("click", () => advance(button.dataset.action));
       });
+      document.querySelectorAll("[data-problem-action]").forEach(button => {
+        button.addEventListener("click", () => handleProblem(button.dataset.problemAction));
+      });
       document.querySelector("#reset").addEventListener("click", () => {
         if (!window.confirm("Start over as a poor baby? Your current life will be erased.")) return;
-        state = { age: 0, money: 0, skill: 0, mood: 100, actions: 0, log: ["A brand-new life begins."] };
+        state = newGameState();
         localStorage.removeItem(saveKey);
         render();
         showToast("A new life begins. Make it count!");
