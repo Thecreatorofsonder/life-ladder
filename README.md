@@ -1,6 +1,6 @@
 # Life Ladder
 
-A browser-based life progression game with 35 required life stages, 15 optional stages, and 100 possible problems. Make choices to learn, work, hustle, and invest; handle problems by getting help, skipping them at a health risk, or staying on the stage longer to prepare. The problem set includes food insecurity, severe hunger, extreme poverty, and a severe depression crisis; supportive help can resolve these without requiring money.
+A browser-based life progression game with 35 required life stages, 15 optional stages, and 100 possible problems. Problems arise more often, affect mood, and offer seven personalized responses, including getting support, using pocket money, investing in a lasting fix, staying longer, or skipping. Keep an eye on the hunger bar: it falls as time passes, and eating restores it. The problem set includes food insecurity, severe hunger, extreme poverty, and a severe depression crisis; supportive help can resolve these without requiring money.
 
 ## Play
 

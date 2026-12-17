@@ -93,7 +93,7 @@
     .avatar { position: relative; margin-bottom: 5px; font-size: 95px; line-height: 1; filter: drop-shadow(0 10px 8px #1118278c); transition: transform .25s; }
     .avatar.pop { transform: translateY(-11px) rotate(4deg); }
     .avatar-accessory { position: absolute; right: 5px; bottom: 25px; font-size: 31px; filter: drop-shadow(0 4px 4px #0008); }
-    .life-stats { gap: 8px; margin-top: 12px; }
+    .life-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
     .life-stat { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #ffffff16; border-radius: 12px; background: #171b28; }
     .life-stat-label { display: block; color: var(--muted); font-size: 8px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
     .life-stat-value { display: block; margin-top: 4px; overflow: hidden; font-size: 14px; font-weight: 950; text-overflow: ellipsis; white-space: nowrap; }
@@ -103,15 +103,23 @@
     .progress-track { height: 8px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: #111522; box-shadow: inset 0 1px 3px #0008; }
     .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #64dfb2, #ffd166 78%, #fff0a6); box-shadow: 0 0 13px #ffd16688; transition: width .32s ease; }
     .progress-caption { display: flex; justify-content: space-between; margin-top: 7px; color: #9392a7; font-size: 9px; }
+    .hunger-panel { margin-top: 9px; padding: 11px 13px; border: 1px solid #66503a; border-radius: 12px; background: #282337; }
+    .hunger-label { display: flex; justify-content: space-between; color: #f3d9a8; font-size: 9px; font-weight: 900; }
+    .hunger-track { height: 9px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: #111522; }
+    .hunger-fill { width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e8795a, #ffd166 55%, #73e6bc); transition: width .25s ease; }
+    .hunger-caption { display: block; margin-top: 6px; color: #aaaabc; font-size: 9px; }
     .choices-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 19px 0 9px; }
     .choices-heading h2 { margin: 0; font-size: 12px; font-weight: 950; }
     .choices-heading span { color: var(--muted); font-size: 9px; }
     .problem-card { margin-top: 16px; padding: 15px; border: 1px solid #9a765c; border-radius: 14px; background: linear-gradient(145deg, #392b36, #292536); }
     .problem-card h3 { margin: 0; color: #ffd9a8; font-size: 13px; }
     .problem-card p { margin: 7px 0 0; color: #d3c7d0; font-size: 10px; line-height: 1.55; }
-    .problem-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-    .problem-actions button { min-height: 38px; padding: 7px; border: 1px solid #66566d; border-radius: 9px; color: var(--ink); background: #ffffff0d; font-size: 9px; font-weight: 850; cursor: pointer; }
+    .problem-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .problem-actions button { display: grid; gap: 4px; min-height: 65px; padding: 9px; border: 1px solid #66566d; border-radius: 9px; color: var(--ink); background: #ffffff0d; text-align: left; cursor: pointer; }
+    .problem-option-title { font-size: 10px; font-weight: 900; }
+    .problem-option-copy { color: #bcb3c4; font-size: 9px; line-height: 1.4; }
     .problem-actions button:hover { border-color: var(--gold); background: #ffffff18; }
+    .problem-actions button:disabled { opacity: .58; cursor: not-allowed; }
     .problem-actions button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .choice {
@@ -220,7 +228,7 @@
     <section class="intro">
       <p class="eyebrow">Grow up • Make choices • Make it big</p>
       <h1>One life. <span style="color:var(--gold)">Fifty possible stages.</span></h1>
-      <p class="intro-copy">Go through 35 required life stages, encounter up to 15 optional surprises, and face 100 possible problems. Look after your health and wellbeing, find support when life gets hard, and see how long your story lasts.</p>
+      <p class="intro-copy">Go through 35 required life stages, encounter up to 15 optional surprises, and face 100 possible problems. Look after your health, mood, and hunger, and choose a personalized response when trouble comes along.</p>
     </section>
 
     <div class="layout">
@@ -249,6 +257,13 @@
           <div class="life-stat"><span class="life-stat-label">Mood</span><span class="life-stat-value" id="mood">😊 100%</span></div>
           <div class="life-stat"><span class="life-stat-label">Health</span><span class="life-stat-value" id="health">100%</span></div>
         </div>
+        <div class="hunger-panel">
+          <div class="hunger-label"><span>🍲 HUNGER</span><span id="hunger-value">100%</span></div>
+          <div class="hunger-track" id="hunger-track" role="progressbar" aria-label="Hunger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div class="hunger-fill" id="hunger-fill"></div>
+          </div>
+          <span class="hunger-caption" id="hunger-caption">You are well fed.</span>
+        </div>
 
         <div class="progress-card">
           <div class="progress-labels"><span id="next-milestone">Next: Tiny Toddler</span><span id="next-requirement">Age 2</span></div>
@@ -263,11 +278,7 @@
         <section class="problem-card" id="problem-card" aria-live="polite" hidden>
           <h3 id="problem-title"></h3>
           <p id="problem-copy"></p>
-          <div class="problem-actions">
-            <button type="button" data-problem-action="solve">Get help / solve it</button>
-            <button type="button" data-problem-action="skip">Skip and move on</button>
-            <button type="button" data-problem-action="stay">Stay on this stage longer</button>
-          </div>
+          <div class="problem-actions" id="problem-actions"></div>
         </section>
         <div class="choices" id="choices">
           <button class="choice" data-action="learn" type="button">
@@ -294,6 +305,12 @@
             <span class="choice-copy" id="invest-copy">Put money to work and let time do its thing.</span>
             <span class="choice-reward" id="invest-reward">Start small, think big</span>
           </button>
+          <button class="choice" data-action="eat" type="button">
+            <span class="choice-top"><span class="choice-icon">🍲</span><span class="choice-risk">Basic need</span></span>
+            <span class="choice-title" id="eat-title">Eat a meal</span>
+            <span class="choice-copy" id="eat-copy">Restore hunger; community food is available if money is tight.</span>
+            <span class="choice-reward" id="eat-reward">+40 hunger</span>
+          </button>
         </div>
 
         <section class="log" aria-labelledby="log-title">
@@ -310,9 +327,9 @@
         <section class="side-panel">
           <h2>YOUR GAME PLAN</h2>
           <ol class="tips">
-            <li>Keep an eye on <strong>health</strong>, especially after age 58.</li>
-            <li><strong>Solve</strong> problems or skip them at a health risk.</li>
-            <li><strong>Stay longer</strong> once to prepare before deciding.</li>
+            <li>Watch <strong>hunger, health, and mood</strong>.</li>
+            <li>Each problem offers <strong>7 personalized choices</strong>.</li>
+            <li>Use <strong>pocket money</strong> or invest in solutions.</li>
             <li>Healthy lives can continue up to <strong>age 114</strong>.</li>
           </ol>
           <button class="reset-button" id="reset" type="button">Start a new life</button>
@@ -494,7 +511,7 @@
 
       function newGameState() {
         return {
-          age: 0, money: 0, skill: 0, mood: 100, health: 100, actions: 0,
+          age: 0, money: 0, skill: 0, mood: 100, health: 100, hunger: 100, actions: 0,
           optionalStages: [], pendingProblem: null, dead: false, deathMessage: "",
           log: ["A brand-new life begins."]
         };
@@ -515,6 +532,7 @@
             mood: Math.max(0, Math.min(100, Number(parsed.mood) || 0)),
             actions: Math.max(0, Math.floor(parsed.actions || 0)),
             health: Math.max(0, Math.min(100, Number.isFinite(parsed.health) ? parsed.health : 100)),
+            hunger: Math.max(0, Math.min(100, Number.isFinite(parsed.hunger) ? parsed.hunger : 100)),
             optionalStages: Array.isArray(parsed.optionalStages)
               ? [...new Set(parsed.optionalStages.filter(id => Number.isInteger(id) && id >= 0 && id < optionalStages.length))]
               : [],
@@ -624,6 +642,63 @@
         if (current) current.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }
 
+      function getProblemType(problem) {
+        const text = `${problem[0]} ${problem[1]}`.toLowerCase();
+        if (problem[4] === "mental") return "mental";
+        if (problem[4] === "basic-needs") return "needs";
+        if (/exam|assignment|school|scholarship|presentation|library|policy change|disappointing result/.test(text)) return "learning";
+        if (/job|work|manager|client|business|customer|invoice|contract|paycheck|promotion|tax|investment|savings|rent|payment|bill|wallet|workload/.test(text)) return "work";
+        if (/friend|family|birthday|teammate|rumor|goodbye|lonely|apology|relationship|neighbor|group-project|celebration/.test(text)) return "people";
+        if (/roof|appliance|keys|basement|power outage|travel|car breakdown|storm|traffic|hiking|handrail|pet|garden|kitchen|bicycle|phone|glasses|package|water outage/.test(text)) return "home";
+        if (/goose|costume|cake|duplicate letter|wardrobe|karaoke|lucky day|mysterious/.test(text)) return "odd";
+        if (/cold|flu|ankle|tooth|allergy|stomach|cough|burn|fever|medication|dehydrat|sleep|back|health|illness|diagnosis|injury/.test(text)) return "health";
+        return "everyday";
+      }
+
+      function renderProblemOptions(problem) {
+        const type = getProblemType(problem);
+        const name = problem[0].toLowerCase();
+        const directTitles = {
+          mental: "Reach out for wellbeing support",
+          needs: "Find food or essential help",
+          health: "Arrange care for this health issue",
+          learning: "Make a school or study plan",
+          work: "Make a work or money plan",
+          people: "Start a calm conversation",
+          home: "Make a safe practical fix",
+          odd: "Investigate the unusual situation",
+          everyday: "Take one practical step"
+        };
+        const options = [
+          { id: "direct", title: directTitles[type], copy: `Try a focused first step for ${name}.` },
+          { id: "trusted", title: "Ask someone you trust", copy: `Ask someone close to help you with ${name}.` },
+          { id: "support", title: "Find professional or community help", copy: `Look for support that fits ${name}.` },
+          { id: "pocket", title: "Use pocket money or savings", copy: `Put some available money toward ${name}.` },
+          { id: "invest", title: "Invest in a lasting fix", copy: `Spend time and resources on a longer-term answer to ${name}.` },
+          { id: "stay", title: "Stay on this stage longer", copy: `Take another year to prepare for ${name}.` },
+          { id: "skip", title: "Skip it for now", copy: `Move on, knowing ${name} could affect your mood, hunger, or health.` }
+        ];
+        const container = document.querySelector("#problem-actions");
+        container.innerHTML = "";
+        options.forEach(option => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.problemAction = option.id;
+          button.disabled = option.id === "stay" && state.pendingProblem.stayed;
+          const title = document.createElement("span");
+          title.className = "problem-option-title";
+          title.textContent = option.title;
+          const copy = document.createElement("span");
+          copy.className = "problem-option-copy";
+          copy.textContent = option.id === "stay" && state.pendingProblem.stayed
+            ? "You already stayed once; choose another response."
+            : option.copy;
+          button.append(title, copy);
+          button.addEventListener("click", () => handleProblem(option.id));
+          container.append(button);
+        });
+      }
+
       function render() {
         const level = getLevel();
         const stage = requiredStages[level];
@@ -643,6 +718,12 @@
         const moodEmoji = state.mood > 72 ? "😊" : state.mood > 42 ? "🙂" : "😮‍💨";
         document.querySelector("#mood").textContent = `${moodEmoji} ${state.mood}%`;
         document.querySelector("#health").textContent = `${state.health}%`;
+        document.querySelector("#hunger-value").textContent = `${state.hunger}%`;
+        document.querySelector("#hunger-fill").style.width = `${state.hunger}%`;
+        document.querySelector("#hunger-track").setAttribute("aria-valuenow", String(state.hunger));
+        document.querySelector("#hunger-caption").textContent = state.hunger > 70
+          ? "You are well fed."
+          : state.hunger > 35 ? "A meal soon would help." : "Hunger is lowering your mood and health.";
 
         const hero = document.querySelector("#hero-card");
         const hue = 190 + Math.min(level, 15) * 7;
@@ -674,6 +755,9 @@
           ? "Build the habit now. Bigger savings grow faster."
           : "Put your savings to work for the long run.";
         document.querySelector("#invest-reward").textContent = `+${formatMoney(investmentIncome())} this year`;
+        document.querySelector("#eat-title").textContent = state.hunger > 75 ? "Eat a meal" : "Find food";
+        document.querySelector("#eat-copy").textContent = "Restore hunger with a meal; community food is available if money is tight.";
+        document.querySelector("#eat-reward").textContent = `+45 hunger · up to ${formatMoney(Math.round(25 + state.age * .5))}`;
         document.querySelector("#choices").hidden = state.dead || Boolean(state.pendingProblem);
         document.querySelector(".choices-heading h2").textContent = state.dead ? "LIFE COMPLETE" : "WHAT WILL YOU DO NEXT?";
         document.querySelector(".choices-heading span").textContent = state.dead
@@ -683,9 +767,8 @@
         if (state.pendingProblem) {
           const problem = problems[state.pendingProblem.id];
           document.querySelector("#problem-title").textContent = problem[0];
-          document.querySelector("#problem-copy").textContent = `${problem[1]} ${state.pendingProblem.stayed ? "You stayed for a little longer; decide what to do now." : "How will you respond?"}`;
-          const stayButton = document.querySelector('[data-problem-action="stay"]');
-          stayButton.hidden = state.pendingProblem.stayed;
+          document.querySelector("#problem-copy").textContent = `${problem[1]} It has affected your mood${problem[4] === "basic-needs" ? " and hunger" : ""}. Choose one of 7 ways to respond.`;
+          renderProblemOptions(problem);
         }
         renderMilestones(level);
         renderLog();
@@ -790,9 +873,27 @@
           state.money += change;
           state.mood = Math.min(100, state.mood + 2);
           message = state.money < 1000 ? "Started building a savings habit" : "Your investments grew";
+        } else if (action === "eat") {
+          const mealPrice = Math.round(25 + state.age * .5);
+          const paid = Math.min(state.money, mealPrice);
+          state.money -= paid;
+          change = -paid;
+          state.hunger = Math.min(100, state.hunger + 45);
+          if (paid < mealPrice) {
+            state.mood = Math.max(0, state.mood - 2);
+            message = "Found a community meal when money was tight";
+          } else {
+            message = "Bought a meal and refilled your energy";
+          }
         }
 
         state.age = Math.min(114, state.age + 2);
+        if (action !== "eat") state.hunger = Math.max(0, state.hunger - 12);
+        if (state.hunger <= 30) {
+          state.health = Math.max(0, state.health - 3);
+          state.mood = Math.max(0, state.mood - 4);
+        }
+        if (state.hunger === 0) state.health = Math.max(0, state.health - 6);
         state.actions++;
         if (Math.random() < .1) {
           const bonus = Math.max(40, Math.round(state.money * .025 + state.skill * 18));
@@ -808,10 +909,15 @@
           optionalStage = findOptionalStage();
           if (optionalStage) addLog(`Optional stage: ${optionalStage.name}`);
         }
-        if (!state.dead && !optionalStage && Math.random() < .24) {
+        if (!state.dead && !optionalStage && Math.random() < .5) {
           const problemId = Math.floor(Math.random() * problems.length);
+          const problem = problems[problemId];
+          state.mood = Math.max(0, state.mood - problem[2] * 4);
+          if (problem[4] === "basic-needs") {
+            state.hunger = Math.max(0, state.hunger - problem[2] * 8);
+          }
           state.pendingProblem = { id: problemId, stayed: false };
-          addLog(`A problem came up: ${problems[problemId][0]}`);
+          addLog(`A problem came up: ${problem[0]}; mood fell`);
         }
         saveGame();
         render();
@@ -839,54 +945,88 @@
       function handleProblem(action) {
         if (!state.pendingProblem || state.dead) return;
         const problem = problems[state.pendingProblem.id];
-        let change = 0;
+        const type = getProblemType(problem);
+        const severity = problem[2];
+        let cashChange = 0;
+        let message = "";
         if (action === "stay") {
           if (state.pendingProblem.stayed) return;
           state.pendingProblem.stayed = true;
           state.age = Math.min(114, state.age + 1);
+          state.hunger = Math.max(0, state.hunger - 4);
           state.health = Math.min(100, state.health + 3);
           state.skill = Math.min(100, state.skill + 2);
           state.mood = Math.min(100, state.mood + 2);
-          checkEndOfLife();
-          if (!state.dead) {
-            addLog(`Stayed longer to prepare for ${problem[0]}`);
-          }
-        } else if (action === "solve") {
-          const cost = problem[4] === "mental" || problem[4] === "basic-needs"
-            ? 0
-            : Math.round(problem[2] * 100 + state.age * 4);
-          if (state.money >= cost) {
-            state.money -= cost;
-            change = -cost;
+          message = `Stayed longer to prepare for ${problem[0]}`;
+        } else if (action === "direct") {
+          const cost = Math.round(severity * 100 + state.age * 2);
+          cashChange = -Math.min(state.money, cost);
+          state.money += cashChange;
+          if (-cashChange < cost) {
+            state.health = Math.max(0, state.health - severity * 2);
+            state.mood = Math.max(0, state.mood - severity * 3);
+            message = `Tried a practical fix for ${problem[0]}, but the cost was a setback`;
           } else {
-            state.health = Math.max(0, state.health - problem[2] * 3);
-            state.mood = Math.max(0, state.mood - 4);
+            state.health = Math.min(100, state.health + 6);
+            state.mood = Math.min(100, state.mood + 6);
+            state.hunger = Math.min(100, state.hunger + 8);
+            message = `Handled ${problem[0]} with a practical fix`;
           }
-          state.health = Math.min(100, state.health + (problem[4] === "basic-needs" ? 15 : 5));
-          if (problem[4] === "mental") {
-            state.mood = Math.min(100, state.mood + 20);
-          } else if (problem[4] === "basic-needs") {
-            state.mood = Math.min(100, state.mood + 8);
+        } else if (action === "trusted") {
+          state.mood = Math.min(100, state.mood + 14);
+          state.health = Math.min(100, state.health + 3);
+          state.hunger = Math.min(100, state.hunger + 8);
+          message = `Asked someone you trust for help with ${problem[0]}`;
+        } else if (action === "support") {
+          state.health = Math.min(100, state.health + severity * 3);
+          state.mood = Math.min(100, state.mood + (type === "mental" ? 24 : 10));
+          state.hunger = Math.min(100, state.hunger + (type === "needs" ? 35 : 12));
+          message = `Found support for ${problem[0]}`;
+        } else if (action === "pocket") {
+          const cost = severity * 60;
+          cashChange = -Math.min(state.money, cost);
+          state.money += cashChange;
+          state.health = Math.min(100, state.health + 4);
+          state.mood = Math.min(100, state.mood + (type === "needs" ? 10 : 4));
+          state.hunger = Math.min(100, state.hunger + (type === "needs" ? 35 : 12));
+          if (-cashChange < cost && type !== "needs") {
+            state.mood = Math.max(0, state.mood - 5);
+            message = `Used what pocket money you could for ${problem[0]}`;
+          } else {
+            message = `Used pocket money or savings to manage ${problem[0]}`;
           }
-          state.age = Math.min(114, state.age + 1);
-          state.pendingProblem = null;
-          checkEndOfLife();
-          if (!state.dead) addLog(`Worked through ${problem[0]}`, change);
+        } else if (action === "invest") {
+          cashChange = -Math.min(state.money, Math.max(50, Math.round(state.money * .08)));
+          state.money += cashChange;
+          state.skill = Math.min(100, state.skill + 4);
+          state.health = Math.min(100, state.health + 3);
+          state.mood = Math.min(100, state.mood + 6);
+          state.hunger = Math.min(100, state.hunger + 8);
+          message = `Invested in a lasting answer to ${problem[0]}`;
         } else if (action === "skip") {
-          state.health = Math.max(0, state.health - problem[2] * 7);
-          state.mood = Math.max(0, state.mood - problem[2] * 3);
-          state.age = Math.min(114, state.age + 1);
-          state.pendingProblem = null;
+          state.health = Math.max(0, state.health - severity * 7);
+          state.mood = Math.max(0, state.mood - severity * 6);
+          state.hunger = Math.max(0, state.hunger - (type === "needs" ? severity * 10 : 4));
+          message = `Skipped ${problem[0]}; mood, hunger, or health may suffer`;
           const fatalRisk = problem[3] === "fatal" && Math.random() < .2;
           if (fatalRisk) {
+            state.age = Math.min(114, state.age + 1);
             endLife(`Skipping ${problem[0].toLowerCase()} had a fatal consequence at age ${state.age}.`);
-          } else {
-            checkEndOfLife();
           }
-          if (!state.dead) addLog(`Skipped ${problem[0]}; health took a hit`);
         } else {
           return;
         }
+        if (action !== "stay" && !state.dead) {
+          state.age = Math.min(114, state.age + 1);
+          state.hunger = Math.max(0, state.hunger - 4);
+          state.pendingProblem = null;
+        }
+        if (state.hunger <= 30) {
+          state.health = Math.max(0, state.health - 2);
+          state.mood = Math.max(0, state.mood - 3);
+        }
+        if (!state.dead) checkEndOfLife();
+        if (!state.dead) addLog(message, cashChange || null);
         saveGame();
         render();
         if (state.dead) {
@@ -896,18 +1036,13 @@
           showToast("You stayed on this stage a little longer.");
           announcement.textContent = "You stayed on this stage to prepare. The problem is still waiting.";
         } else {
-          showToast(action === "solve" ? `You handled ${problem[0]}.` : `You moved on from ${problem[0]}.`);
-          announcement.textContent = action === "solve"
-            ? `You handled ${problem[0]}. Age ${state.age}. Health ${state.health} percent.`
-            : `You skipped ${problem[0]}. Age ${state.age}. Health ${state.health} percent.`;
+          showToast(message);
+          announcement.textContent = `${message}. Mood ${state.mood} percent, hunger ${state.hunger} percent, health ${state.health} percent.`;
         }
       }
 
       document.querySelectorAll(".choice").forEach(button => {
         button.addEventListener("click", () => advance(button.dataset.action));
-      });
-      document.querySelectorAll("[data-problem-action]").forEach(button => {
-        button.addEventListener("click", () => handleProblem(button.dataset.problemAction));
       });
       document.querySelector("#reset").addEventListener("click", () => {
         if (!window.confirm("Start over as a poor baby? Your current life will be erased.")) return;
